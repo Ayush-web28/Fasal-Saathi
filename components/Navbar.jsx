@@ -71,18 +71,15 @@ export default function Navbar() {
             );
           })}
 
-          {/* Site-wide Language Switcher */}
+          {/* Site-wide UI Language Switcher (English / Hindi) */}
           <select
-            value={language}
+            value={isEnglish ? "en-IN" : "hi-IN"}
             onChange={(e) => setLanguage(e.target.value)}
             aria-label="Select site language"
             className="px-3 py-2 rounded-full text-xs font-bold bg-wheat/80 text-forest border border-soil/20 hover:bg-wheat cursor-pointer min-h-[38px]"
           >
-            {APP_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code}>
-                🌐 {l.native} ({l.name})
-              </option>
-            ))}
+            <option value="en-IN">🌐 English</option>
+            <option value="hi-IN">🌐 हिंदी (Hindi)</option>
           </select>
 
           <button
@@ -111,16 +108,13 @@ export default function Navbar() {
         {/* Mobile Controls */}
         <div className="md:hidden flex items-center gap-2">
           <select
-            value={language}
+            value={isEnglish ? "en-IN" : "hi-IN"}
             onChange={(e) => setLanguage(e.target.value)}
             aria-label="Select site language"
             className="px-2.5 py-2 rounded-xl text-xs font-bold bg-wheat/80 text-forest border border-soil/20"
           >
-            {APP_LANGUAGES.map((l) => (
-              <option key={l.code} value={l.code}>
-                🌐 {l.native}
-              </option>
-            ))}
+            <option value="en-IN">🌐 English</option>
+            <option value="hi-IN">🌐 हिंदी</option>
           </select>
 
           <button

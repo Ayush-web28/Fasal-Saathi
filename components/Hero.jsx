@@ -103,7 +103,7 @@ export default function Hero() {
           </Link>
         </motion.div>
 
-        {/* Quick-click language chips */}
+        {/* Quick-click UI language chips (English / Hindi) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -112,17 +112,17 @@ export default function Hero() {
         >
           {[
             { code: "en-IN", label: "English" },
-            { code: "hi-IN", label: "हिंदी" },
-            { code: "mr-IN", label: "मराठी" },
-            { code: "te-IN", label: "తెలుగు" },
-            { code: "ta-IN", label: "தமிழ்" },
-            { code: "or-IN", label: "ଓଡ଼ିଆ" },
+            { code: "hi-IN", label: "हिंदी (Hindi)" },
           ].map((item) => (
             <button
               key={item.code}
               type="button"
               onClick={() => setLanguage(item.code)}
-              className="px-3.5 py-1.5 rounded-full bg-black/25 hover:bg-cream hover:text-forest backdrop-blur-sm transition-colors"
+              className={`px-4 py-1.5 rounded-full backdrop-blur-sm transition-colors ${
+                (item.code === "en-IN") === isEnglish
+                  ? "bg-cream text-forest font-bold"
+                  : "bg-black/25 hover:bg-cream hover:text-forest"
+              }`}
             >
               {item.label}
             </button>
