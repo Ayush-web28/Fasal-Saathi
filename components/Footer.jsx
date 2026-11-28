@@ -9,7 +9,7 @@ export default function Footer() {
             🌾 फसल साथी • Fasal Saathi
           </p>
           <p className="text-sm text-earth/85 mt-1">
-            Made with ❤️ for Indian Farmers | Scaler × Wispr Flow Hackathon 2026
+            Made with ❤️ for Indian Farmers
           </p>
         </div>
         <div className="flex items-center gap-5 text-sm font-semibold text-forest">
