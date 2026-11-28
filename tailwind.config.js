@@ -17,8 +17,8 @@ module.exports = {
         terracotta: "#C05621",
       },
       fontFamily: {
-        devanagari: ["var(--font-devanagari)", "sans-serif"],
-        sans: ["var(--font-sans)", "var(--font-devanagari)", "sans-serif"],
+        devanagari: ["'Noto Sans Devanagari'", "sans-serif"],
+        sans: ["'Plus Jakarta Sans'", "'Noto Sans Devanagari'", "sans-serif"],
       },
       boxShadow: {
         soft: "0 4px 20px -2px rgba(45, 80, 22, 0.08)",
