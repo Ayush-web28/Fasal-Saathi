@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import QueryTimeline from "@/components/QueryTimeline";
 import CropCalendar from "@/components/CropCalendar";
+import AlertBanner from "@/components/AlertBanner";
 import { loadQueryHistory, toggleQueryBookmark } from "@/lib/firebase";
 import { speak } from "@/lib/voice";
 
@@ -71,6 +72,9 @@ export default function DashboardPage() {
       <Navbar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+        {/* Proactive Alerts */}
+        <AlertBanner />
+
         {/* Regional Crop Hero Banner */}
         <section className="relative rounded-3xl overflow-hidden shadow-warm bg-forest text-cream">
           <img

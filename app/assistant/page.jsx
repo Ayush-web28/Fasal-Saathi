@@ -10,6 +10,8 @@ import AdvisoryCard from "@/components/AdvisoryCard";
 import WisprFlowBadge from "@/components/WisprFlowBadge";
 import MandiCard from "@/components/MandiCard";
 import WeatherCard from "@/components/WeatherCard";
+import SchemeCard from "@/components/SchemeCard";
+import AlertBanner from "@/components/AlertBanner";
 import { saveQueryToHistory } from "@/lib/firebase";
 import { useVoice } from "@/hooks/useVoice";
 import {
@@ -89,6 +91,14 @@ export default function AssistantPage() {
           if (weatherRes.ok) {
             const weatherData = await weatherRes.json();
             extraContent = <WeatherCard data={weatherData} />;
+          }
+        } else if (category === "scheme_info") {
+          const schemeRes = await fetch(
+            `/api/schemes?q=${encodeURIComponent(queryText)}`
+          );
+          if (schemeRes.ok) {
+            const schemeData = await schemeRes.json();
+            extraContent = <SchemeCard schemes={schemeData.schemes} />;
           }
         }
 
@@ -206,6 +216,9 @@ export default function AssistantPage() {
               Press the mic button and speak naturally — like talking to a krishi mitra.
             </p>
           </motion.div>
+
+          {/* Proactive Alert Banner */}
+          <AlertBanner />
 
           {/* Wispr Flow Primary Engine Badge */}
           <WisprFlowBadge activeMode={inputMode} onSwitchMode={handleModeSwitch} />
