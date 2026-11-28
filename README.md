@@ -78,14 +78,3 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ---
-
-## ☁️ Vercel Deployment
-
-1. Import `Ayush-web28/Fasal-Saathi` into [Vercel](https://vercel.com/new).
-2. Add environment variables from `.env.example` in Vercel Project Settings → Environment Variables.
-3. Deploy — Next.js 14 App Router and `/api/*` serverless routes deploy automatically.
-
----
-
-## 🎬 Demo Script
-See [DEMO_SCRIPT.md](./DEMO_SCRIPT.md) for the complete 2.5-minute hackathon walkthrough script.
