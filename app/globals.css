@@ -24,6 +24,27 @@ body {
   outline-offset: 2px;
 }
 
+/* High Contrast Mode for bright sunlight readability in fields */
+html.high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.high-contrast .bg-cream,
+html.high-contrast .bg-cream\/95,
+html.high-contrast .bg-wheat,
+html.high-contrast .bg-wheat\/55,
+html.high-contrast .bg-wheat\/70 {
+  background-color: #FFFFFF !important;
+  border-color: #1A330A !important;
+}
+
+html.high-contrast .text-forest,
+html.high-contrast .text-earth,
+html.high-contrast .text-soil {
+  color: #0F2405 !important;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

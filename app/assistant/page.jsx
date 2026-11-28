@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -12,6 +13,7 @@ import MandiCard from "@/components/MandiCard";
 import WeatherCard from "@/components/WeatherCard";
 import SchemeCard from "@/components/SchemeCard";
 import AlertBanner from "@/components/AlertBanner";
+import GrainLoader from "@/components/GrainLoader";
 import { saveQueryToHistory } from "@/lib/firebase";
 import { useVoice } from "@/hooks/useVoice";
 import {
@@ -27,7 +29,9 @@ const SAMPLE_PROMPTS = [
   { label: "🏛️ PM-KISAN योजना", text: "PM-KISAN योजना में कितना पैसा मिलता है?" },
 ];
 
-export default function AssistantPage() {
+function AssistantContent() {
+  const searchParams = useSearchParams();
+  const initialQueryTriggeredRef = useRef(false);
   const [selectedLang, setSelectedLang] = useState("hi-IN");
   const [advisories, setAdvisories] = useState([]);
   const [inputMode, setInputMode] = useState(INPUT_MODES.WISPR_FLOW);
@@ -187,6 +191,14 @@ export default function AssistantPage() {
 
   const liveDisplayText = interimTranscript || transcript;
 
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q && !initialQueryTriggeredRef.current) {
+      initialQueryTriggeredRef.current = true;
+      processQuery(q);
+    }
+  }, [searchParams, processQuery]);
+
   return (
     <div className="min-h-screen flex flex-col bg-cream relative">
       {/* Subtle blurred farm background */}
@@ -286,6 +298,13 @@ export default function AssistantPage() {
             </div>
             {/* Large Circular Talk Button */}
             <div className="relative flex items-center justify-center my-3">
+              {voiceState === "idle" && (
+                <motion.span
+                  className="absolute w-36 h-36 rounded-full border-2 border-forest/25"
+                  animate={{ scale: [1, 1.15, 1], opacity: [0.55, 0.15, 0.55] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                />
+              )}
               {voiceState === "listening" && (
                 <>
                   <motion.span
@@ -398,7 +417,12 @@ export default function AssistantPage() {
           </div>
 
           {/* Full-width Advisory Cards (NO chat bubbles) */}
-          <section className="w-full space-y-4" aria-label="Advisory Responses">
+          <section
+            className="w-full space-y-4"
+            aria-label="Advisory Responses"
+            aria-live="polite"
+          >
+            {voiceState === "processing" && <GrainLoader />}
             <AnimatePresence>
               {advisories.map((entry) => (
                 <AdvisoryCard
@@ -415,5 +439,13 @@ export default function AssistantPage() {
         <Footer />
       </div>
     </div>
+  );
+}
+
+export default function AssistantPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream p-8 flex items-center justify-center"><GrainLoader /></div>}>
+      <AssistantContent />
+    </Suspense>
   );
 }

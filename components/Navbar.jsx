@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [highContrast, setHighContrast] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("fasal_high_contrast") === "true";
+    setHighContrast(saved);
+    document.documentElement.classList.toggle("high-contrast", saved);
+  }, []);
+
+  const toggleContrast = () => {
+    const next = !highContrast;
+    setHighContrast(next);
+    localStorage.setItem("fasal_high_contrast", String(next));
+    document.documentElement.classList.toggle("high-contrast", next);
+  };
 
   const navLinks = [
     { href: "/", label: "होम", sub: "Home" },
@@ -55,9 +69,22 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={toggleContrast}
+            className={`px-3 py-2 rounded-full text-xs font-bold border transition-colors min-h-[40px] ${
+              highContrast
+                ? "bg-forest text-cream border-forest"
+                : "bg-wheat/70 text-forest border-soil/20 hover:bg-wheat"
+            }`}
+            aria-pressed={highContrast}
+            title="धूप में साफ़ देखने के लिए High Contrast"
+          >
+            ☀️ {highContrast ? "सामान्य" : "तेज़ रोशनी"}
+          </button>
           <Link
             href="/assistant"
-            className="ml-2 px-5 py-2.5 rounded-full bg-leaf hover:bg-forest text-cream font-semibold text-sm shadow-soft transition-all flex items-center gap-2"
+            className="ml-1 px-5 py-2.5 rounded-full bg-leaf hover:bg-forest text-cream font-semibold text-sm shadow-soft transition-all flex items-center gap-2"
           >
             <span>🎙️</span>
             <span>सलाह लें</span>
@@ -112,6 +139,14 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+              <button
+                type="button"
+                onClick={toggleContrast}
+                className="px-4 py-3 rounded-xl bg-wheat/60 text-forest font-bold text-sm flex items-center justify-between"
+              >
+                <span>☀️ धूप में साफ़ देखें (High Contrast)</span>
+                <span>{highContrast ? "ON" : "OFF"}</span>
+              </button>
             </div>
           </motion.nav>
         )}
