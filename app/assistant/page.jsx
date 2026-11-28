@@ -8,6 +8,8 @@ import LanguageSelector, { SUPPORTED_LANGUAGES } from "@/components/LanguageSele
 import VoiceVisualizer from "@/components/VoiceVisualizer";
 import AdvisoryCard from "@/components/AdvisoryCard";
 import WisprFlowBadge from "@/components/WisprFlowBadge";
+import MandiCard from "@/components/MandiCard";
+import WeatherCard from "@/components/WeatherCard";
 import { useVoice } from "@/hooks/useVoice";
 import {
   INPUT_MODES,
@@ -72,6 +74,23 @@ export default function AssistantPage() {
           "माफ़ कीजिए, अभी सलाह लाने में दिक्कत हुई। कृपया फिर से पूछें।";
         const category = data.category || "crop_advisory";
 
+        let extraContent = null;
+        if (category === "mandi_price") {
+          const mandiRes = await fetch(
+            `/api/mandi?q=${encodeURIComponent(queryText)}`
+          );
+          if (mandiRes.ok) {
+            const mandiData = await mandiRes.json();
+            extraContent = <MandiCard data={mandiData} />;
+          }
+        } else if (category === "weather") {
+          const weatherRes = await fetch("/api/weather?city=Lucknow");
+          if (weatherRes.ok) {
+            const weatherData = await weatherRes.json();
+            extraContent = <WeatherCard data={weatherData} />;
+          }
+        }
+
         const newEntry = {
           id: Date.now(),
           query: queryText,
@@ -79,6 +98,7 @@ export default function AssistantPage() {
           category,
           language: selectedLang,
           confidence: data.confidence || 0.9,
+          extraContent,
           timestamp: new Date().toLocaleTimeString("en-IN", {
             hour: "2-digit",
             minute: "2-digit",
