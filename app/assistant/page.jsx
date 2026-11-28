@@ -10,6 +10,7 @@ import AdvisoryCard from "@/components/AdvisoryCard";
 import WisprFlowBadge from "@/components/WisprFlowBadge";
 import MandiCard from "@/components/MandiCard";
 import WeatherCard from "@/components/WeatherCard";
+import { saveQueryToHistory } from "@/lib/firebase";
 import { useVoice } from "@/hooks/useVoice";
 import {
   INPUT_MODES,
@@ -106,6 +107,14 @@ export default function AssistantPage() {
         };
 
         setAdvisories((prev) => [newEntry, ...prev]);
+        saveQueryToHistory({
+          id: newEntry.id,
+          query: queryText,
+          response: reply,
+          category,
+          language: selectedLang,
+          timestamp: newEntry.timestamp,
+        });
         speak(reply, selectedLang);
       } catch (err) {
         const fallbackReply =
