@@ -1,13 +1,19 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LanguageSelector, { SUPPORTED_LANGUAGES } from "@/components/LanguageSelector";
 import VoiceVisualizer from "@/components/VoiceVisualizer";
 import AdvisoryCard from "@/components/AdvisoryCard";
+import WisprFlowBadge from "@/components/WisprFlowBadge";
 import { useVoice } from "@/hooks/useVoice";
+import {
+  INPUT_MODES,
+  normalizeWisprTranscript,
+  detectCodeSwitching,
+} from "@/lib/wisprFlow";
 
 const SAMPLE_PROMPTS = [
   { label: "🌾 गेहूं में पीला रतुआ", text: "मेरे गेहूं के पत्ते पीले पड़ रहे हैं, क्या करूं?" },
@@ -19,6 +25,9 @@ const SAMPLE_PROMPTS = [
 export default function AssistantPage() {
   const [selectedLang, setSelectedLang] = useState("hi-IN");
   const [advisories, setAdvisories] = useState([]);
+  const [inputMode, setInputMode] = useState(INPUT_MODES.WISPR_FLOW);
+  const [dictatedText, setDictatedText] = useState("");
+  const wisprInputRef = useRef(null);
 
   const {
     voiceState,
@@ -27,6 +36,7 @@ export default function AssistantPage() {
     interimTranscript,
     error,
     noiseWarning,
+    isSupported,
     startListening,
     stopListening,
     speak,
@@ -73,9 +83,33 @@ export default function AssistantPage() {
     } else if (voiceState === "speaking") {
       stopSpeaking();
     } else if (voiceState === "idle") {
+      if (inputMode === INPUT_MODES.WISPR_FLOW && !isSupported) {
+        wisprInputRef.current?.focus();
+        return;
+      }
       startListening((finalText) => {
         processQuery(finalText);
       });
+    }
+  };
+
+  const handleWisprSubmit = (e) => {
+    e?.preventDefault();
+    const cleaned = normalizeWisprTranscript(dictatedText);
+    if (!cleaned) return;
+    setDictatedText("");
+    processQuery(cleaned);
+  };
+
+  const handleModeSwitch = (mode) => {
+    clearError();
+    if (mode === INPUT_MODES.WEB_SPEECH && !isSupported) {
+      setInputMode(INPUT_MODES.MANUAL);
+      return;
+    }
+    setInputMode(mode);
+    if (mode === INPUT_MODES.WISPR_FLOW) {
+      setTimeout(() => wisprInputRef.current?.focus(), 80);
     }
   };
 
@@ -111,6 +145,9 @@ export default function AssistantPage() {
             </p>
           </motion.div>
 
+          {/* Wispr Flow Primary Engine Badge */}
+          <WisprFlowBadge activeMode={inputMode} onSwitchMode={handleModeSwitch} />
+
           {/* Language Selector */}
           <LanguageSelector
             selectedLang={selectedLang}
@@ -122,6 +159,56 @@ export default function AssistantPage() {
 
           {/* Walkie-Talkie Voice Console */}
           <div className="w-full rounded-3xl bg-cream/95 border border-soil/20 shadow-warm p-6 sm:p-8 flex flex-col items-center text-center">
+            {/* Wispr Flow Dictation Instruction & Large Input */}
+            <div className="w-full mb-5 rounded-2xl bg-wheat/70 border border-forest/20 p-4 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <p className="text-xs sm:text-sm font-bold text-forest flex items-center gap-1.5">
+                  <span>🎙️</span>
+                  <span className="font-devanagari">
+                    Wispr Flow से बोलकर लिखें — या नीचे माइक बटन दबाएँ
+                  </span>
+                </p>
+                {detectCodeSwitching(dictatedText) && (
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-leaf text-cream">
+                    Mixed Language Detected
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-earth/85 mb-3">
+                Click inside the box below, hold your <strong>Wispr Flow</strong> hotkey (
+                <kbd className="px-1.5 py-0.5 rounded bg-cream border border-soil/20 text-[11px] font-mono">
+                  Fn
+                </kbd>{" "}
+                or{" "}
+                <kbd className="px-1.5 py-0.5 rounded bg-cream border border-soil/20 text-[11px] font-mono">
+                  Ctrl+Win
+                </kbd>
+                ), and speak naturally in Hindi, Hinglish, or any Indian language.
+              </p>
+              <form onSubmit={handleWisprSubmit} className="flex flex-col sm:flex-row gap-2.5">
+                <textarea
+                  ref={wisprInputRef}
+                  rows={2}
+                  value={dictatedText}
+                  onChange={(e) => setDictatedText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      handleWisprSubmit();
+                    }
+                  }}
+                  placeholder="यहाँ क्लिक करें और Wispr Flow से बोलें... (जैसे: गेहूं में पीला रतुआ लग गया है)"
+                  className="flex-1 w-full rounded-xl bg-cream border-2 border-soil/25 focus:border-forest px-4 py-3 text-base text-forest placeholder:text-earth/50 font-devanagari resize-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!dictatedText.trim() || voiceState === "processing"}
+                  className="sm:w-36 min-h-[52px] px-5 py-3 rounded-xl bg-forest hover:bg-leaf disabled:opacity-50 text-cream font-bold text-base shadow-soft transition-colors font-devanagari"
+                >
+                  सलाह लें →
+                </button>
+              </form>
+            </div>
             {/* Large Circular Talk Button */}
             <div className="relative flex items-center justify-center my-3">
               {voiceState === "listening" && (

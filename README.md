@@ -25,6 +25,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## 🎙️ Wispr Flow Integration
+Fasal Saathi uses **Wispr Flow** as the primary voice-to-text engine with a resilient 3-tier fallback chain:
+1. **Wispr Flow (Primary):** Farmers speak naturally (including mid-sentence Hindi/English code-switching) into the auto-focused dictation console using Wispr Flow's OS-level dictation (`Fn` / `Ctrl+Win`).
+2. **Web Speech API (Fallback):** Browser-native `SpeechRecognition` supporting `hi-IN`, `mr-IN`, `te-IN`, `ta-IN`, `or-IN`, and `en-IN`.
+3. **Manual Input (Always Available):** Large touch-friendly Devanagari input field.
+
 ## 🌐 Core Features
 - 🎙️ Voice-first interface in 6 Indian languages (Hindi, Marathi, Telugu, Tamil, Odia, English)
 - 🌾 AI-powered crop advisory with exact fertilizer & pesticide dosages
