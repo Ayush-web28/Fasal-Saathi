@@ -48,33 +48,66 @@ export default function AssistantPage() {
     SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang) || SUPPORTED_LANGUAGES[0];
 
   const processQuery = useCallback(
-    (queryText) => {
+    async (queryText) => {
       if (!queryText?.trim()) {
         setVoiceState("idle");
         return;
       }
       setVoiceState("processing");
 
-      // Temporary local advisory response until Phase 5 Gemini API is wired
-      setTimeout(() => {
+      try {
+        const res = await fetch("/api/advisory", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            transcript: queryText,
+            language: selectedLang,
+            history: advisories.slice(0, 6).reverse(),
+          }),
+        });
+
+        const data = await res.json();
         const reply =
-          "आपकी बात समझ आ गई है। गेहूं में पीले पत्तों के लिए 1 एकड़ में 25 किलो यूरिया और प्रोपिकोनाज़ोल 200 मिली पानी में मिलाकर छिड़काव करें। क्या आपको और मदद चाहिए?";
+          data.text ||
+          "माफ़ कीजिए, अभी सलाह लाने में दिक्कत हुई। कृपया फिर से पूछें।";
+        const category = data.category || "crop_advisory";
+
         const newEntry = {
           id: Date.now(),
           query: queryText,
           response: reply,
-          category: "crop_advisory",
+          category,
           language: selectedLang,
+          confidence: data.confidence || 0.9,
           timestamp: new Date().toLocaleTimeString("en-IN", {
             hour: "2-digit",
             minute: "2-digit",
           }),
         };
+
         setAdvisories((prev) => [newEntry, ...prev]);
         speak(reply, selectedLang);
-      }, 650);
+      } catch (err) {
+        const fallbackReply =
+          "नेटवर्क कमज़ोर है। कृपया दोबारा बोलें या कुछ देर बाद प्रयास करें।";
+        setAdvisories((prev) => [
+          {
+            id: Date.now(),
+            query: queryText,
+            response: fallbackReply,
+            category: "general",
+            language: selectedLang,
+            timestamp: new Date().toLocaleTimeString("en-IN", {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          },
+          ...prev,
+        ]);
+        setVoiceState("idle");
+      }
     },
-    [selectedLang, setVoiceState, speak]
+    [selectedLang, advisories, setVoiceState, speak]
   );
 
   const handleToggleTalk = () => {
