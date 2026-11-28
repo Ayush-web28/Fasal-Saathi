@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useAppLanguage } from "@/context/LanguageContext";
 
 const features = [
   {
@@ -56,15 +57,18 @@ const cardVariants = {
 };
 
 export default function Features() {
+  const { isEnglish } = useAppLanguage();
   return (
     <section id="features" className="py-16 sm:py-24 px-4 sm:px-6 bg-wheat/55">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-3.5 py-1 rounded-full bg-cream text-forest text-xs font-bold uppercase tracking-wider mb-3 border border-leaf/20">
-            मुख्य सुविधाएँ • Features
+            {isEnglish ? "Features" : "मुख्य सुविधाएँ • Features"}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-forest font-devanagari">
-            खेती की हर ज़रूरत, एक आवाज़ में
+            {isEnglish
+              ? "Everything your farm needs, in one voice"
+              : "खेती की हर ज़रूरत, एक आवाज़ में"}
           </h2>
           <p className="mt-3 text-earth/85 text-base sm:text-lg">
             Designed like talking to a trusted village krishi mitra — practical,

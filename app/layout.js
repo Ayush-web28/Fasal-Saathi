@@ -1,14 +1,15 @@
 import "./globals.css";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata = {
-  title: "Fasal Saathi — आपकी फसल, आपकी आवाज़ | Voice-First Farm Advisory",
+  title: "Fasal Saathi — Your Crop, Your Voice | Voice-First Farm Advisory",
   description:
-    "Voice-first agricultural advisory for Indian farmers in Hindi, Marathi, Telugu, Tamil, Odia, and English. Powered by Wispr Flow & Gemini.",
+    "Voice-first agricultural advisory for Indian farmers in English, Hindi, Marathi, Telugu, Tamil, and Odia. Powered by Wispr Flow & Gemini.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="hi">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -18,7 +19,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="bg-cream text-forest antialiased min-h-screen flex flex-col font-sans">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

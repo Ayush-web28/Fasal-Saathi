@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useAppLanguage } from "@/context/LanguageContext";
 
 export default function Hero() {
+  const { isEnglish, setLanguage } = useAppLanguage();
+
   return (
     <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-forest via-leaf to-soil">
       {/* Looping background video of Indian farmland with golden-green gradient fallback */}
@@ -41,35 +44,40 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream/90 text-forest text-sm font-semibold shadow-soft mb-6"
         >
           <span>🌾</span>
-          <span className="font-devanagari">भारतीय किसानों का अपना आवाज़ साथी</span>
+          <span>
+            {isEnglish
+              ? "Voice-First Agricultural Companion for India"
+              : "भारतीय किसानों का अपना आवाज़ साथी"}
+          </span>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-cream leading-tight tracking-tight font-devanagari drop-shadow-md"
+          className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-cream leading-tight tracking-tight drop-shadow-md"
         >
-          आपकी फसल, आपकी आवाज़
+          {isEnglish ? "Your Crop, Your Voice" : "आपकी फसल, आपकी आवाज़"}
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-3 text-xl sm:text-2xl font-semibold text-wheat/95 tracking-wide"
+          className="mt-3 text-xl sm:text-2xl font-semibold text-wheat/95 tracking-wide font-devanagari"
         >
-          Your Crop, Your Voice
+          {isEnglish ? "आपकी फसल, आपकी आवाज़" : "Your Crop, Your Voice"}
         </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-cream/90 leading-relaxed font-devanagari"
+          className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-cream/90 leading-relaxed"
         >
-          नमस्ते! अपनी भाषा में बोलकर पूछें — फसल की बीमारी, खाद-दवाई की सही मात्रा,
-          आज के मंडी भाव, मौसम और सरकारी योजनाओं की पूरी जानकारी।
+          {isEnglish
+            ? "Namaste! Ask by voice in your own language — get instant advice on crop diseases, fertilizer & pesticide dosages, today's mandi prices, weather, and government schemes."
+            : "नमस्ते! अपनी भाषा में बोलकर पूछें — फसल की बीमारी, खाद-दवाई की सही मात्रा, आज के मंडी भाव, मौसम और सरकारी योजनाओं की पूरी जानकारी।"}
         </motion.p>
 
         <motion.div
@@ -83,7 +91,7 @@ export default function Hero() {
             className="w-full sm:w-auto px-8 py-4 rounded-full bg-cream text-forest hover:bg-wheat font-bold text-lg shadow-warm transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 min-h-[56px]"
           >
             <span className="text-2xl">🎙️</span>
-            <span className="font-devanagari">अभी शुरू करें — बात करें</span>
+            <span>{isEnglish ? "Start Talking Now" : "अभी शुरू करें — बात करें"}</span>
           </Link>
 
           <Link
@@ -91,22 +99,34 @@ export default function Hero() {
             className="w-full sm:w-auto px-7 py-4 rounded-full bg-forest/75 hover:bg-forest text-cream border border-cream/30 font-semibold text-base backdrop-blur-sm transition-all flex items-center justify-center gap-2 min-h-[56px]"
           >
             <span>📅</span>
-            <span className="font-devanagari">मेरी खेती डैशबोर्ड</span>
+            <span>{isEnglish ? "Farmer Dashboard" : "मेरी खेती डैशबोर्ड"}</span>
           </Link>
         </motion.div>
 
+        {/* Quick-click language chips */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-wheat/90 font-medium"
+          className="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm text-wheat/95 font-medium"
         >
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">हिंदी</span>
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">मराठी</span>
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">తెలుగు</span>
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">தமிழ்</span>
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">ଓଡ଼ିଆ</span>
-          <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-sm">English</span>
+          {[
+            { code: "en-IN", label: "English" },
+            { code: "hi-IN", label: "हिंदी" },
+            { code: "mr-IN", label: "मराठी" },
+            { code: "te-IN", label: "తెలుగు" },
+            { code: "ta-IN", label: "தமிழ்" },
+            { code: "or-IN", label: "ଓଡ଼ିଆ" },
+          ].map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              onClick={() => setLanguage(item.code)}
+              className="px-3.5 py-1.5 rounded-full bg-black/25 hover:bg-cream hover:text-forest backdrop-blur-sm transition-colors"
+            >
+              {item.label}
+            </button>
+          ))}
         </motion.div>
       </div>
     </section>

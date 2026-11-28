@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useAppLanguage } from "@/context/LanguageContext";
 
 export default function ProblemSection() {
+  const { isEnglish } = useAppLanguage();
   const stats = [
     {
       number: "70%+",
@@ -59,10 +61,12 @@ export default function ProblemSection() {
             className="lg:col-span-7"
           >
             <span className="inline-block px-3.5 py-1 rounded-full bg-wheat text-soil text-xs font-bold uppercase tracking-wider mb-3">
-              क्यों ज़रूरी है • Why Voice?
+              {isEnglish ? "Why Voice?" : "क्यों ज़रूरी है • Why Voice?"}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-forest font-devanagari leading-snug">
-              लिखना मुश्किल है, पर बोलना हर किसान जानता है
+              {isEnglish
+                ? "Typing is hard in the field — speaking is natural for every farmer"
+                : "लिखना मुश्किल है, पर बोलना हर किसान जानता है"}
             </h2>
             <p className="mt-4 text-base sm:text-lg text-earth/90 leading-relaxed">
               Most agricultural portals are built in English with complex forms.

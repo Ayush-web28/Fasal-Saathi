@@ -16,6 +16,7 @@ import AlertBanner from "@/components/AlertBanner";
 import GrainLoader from "@/components/GrainLoader";
 import { saveQueryToHistory } from "@/lib/firebase";
 import { useVoice } from "@/hooks/useVoice";
+import { useAppLanguage } from "@/context/LanguageContext";
 import {
   INPUT_MODES,
   normalizeWisprTranscript,
@@ -32,7 +33,7 @@ const SAMPLE_PROMPTS = [
 function AssistantContent() {
   const searchParams = useSearchParams();
   const initialQueryTriggeredRef = useRef(false);
-  const [selectedLang, setSelectedLang] = useState("hi-IN");
+  const { language: selectedLang, setLanguage: setSelectedLang } = useAppLanguage();
   const [advisories, setAdvisories] = useState([]);
   const [inputMode, setInputMode] = useState(INPUT_MODES.WISPR_FLOW);
   const [dictatedText, setDictatedText] = useState("");
