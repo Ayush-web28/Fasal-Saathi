@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFF8E7;
+  --foreground: #2D3B1E;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-sans), var(--font-devanagari), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Warm focus ring for accessibility */
+*:focus-visible {
+  outline: 3px solid #4A7C2E;
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
